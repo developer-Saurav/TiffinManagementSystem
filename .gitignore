@@ -1,0 +1,15 @@
+# Build results
+[Bb]in/
+[Ob]j/
+.vs/
+*.user
+*.suo
+
+# SQL Server database files (if local mdf/ldf exist)
+*.mdf
+*.ldf
+
+# OS generated files
+Thumbs.db
+ehthumbs.db
+Desktop.ini

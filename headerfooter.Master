@@ -1,0 +1,121 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="headerfooter.master.cs" Inherits="tiffinv2.headerfooter" %>
+
+<!DOCTYPE html>
+
+<html>
+<head runat="server">
+    <title>Shuddh Desi Khana</title>
+    <style>
+        /* CSS Reset & General Rules */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        /* Sticky Footer Setup */
+        html, body {
+            height: 100%;
+        }
+
+        #form1 {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 20px;
+        }
+
+        /* Header Styling */
+        .header {
+            background-color: #8b0000; /* Deep Red / Desi Theme */
+            color: #ffffff;
+            text-align: center;
+            padding: 20px 10px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* Navigation Bar Styling */
+        .navbar {
+            background-color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .navbar a {
+            color: white;
+            padding: 14px 20px;
+            text-decoration: none;
+            text-align: center;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        .navbar a:hover {
+            background-color: #ff9900; /* Accent Color on Hover */
+            color: black;
+        }
+
+        /* Footer Styling */
+        .footer {
+            background-color: #222;
+            color: white;
+            text-align: center;
+            padding: 15px 10px;
+            font-size: 14px;
+        }
+    </style>
+
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+    <form id="form1" runat="server">
+        
+        <header style="background-color: #8b0000; color: white; padding: 15px 25px; display: flex; justify-content: space-between; align-items: center;">
+    <div>
+        <h1 style="margin: 0; font-size: 22px;">Shuddh Desi Khana</h1>
+    </div>
+    
+    <!-- Navigation Links -->
+    <nav>
+        <a href="DailyOrder.aspx" style="color: white; margin-right: 15px; text-decoration: none; font-weight: bold;">Daily Orders</a>
+        <a href="CustomerInfo.aspx" style="color: white; margin-right: 15px; text-decoration: none; font-weight: bold;">Customers</a>
+        <a href="Payments.aspx" style="color: white; margin-right: 15px; text-decoration: none; font-weight: bold;">Payments</a>
+        <a href="Invoice.aspx" style="color: white; margin-right: 15px; text-decoration: none; font-weight: bold;">Invoices</a>
+        <a href="CustomerStatement.aspx" style="color: white; margin-right: 15px; text-decoration: none; font-weight: bold;">Daily Statement</a>
+        <a href="TiffinType.aspx" style="color: white; margin-right: 20px; text-decoration: none; font-weight: bold;">Tiffin Types</a>
+    </nav>
+
+    <!-- Admin User Badge & Logout -->
+    <div>
+        <span style="margin-right: 10px;">Welcome, <strong><%= Session["AdminName"] %></strong></span>
+        <asp:LinkButton ID="btnLogout" runat="server" OnClick="btnLogout_Click" CssClass="no-print" Style="color: #ffcccc; text-decoration: underline; font-weight: bold;">Logout</asp:LinkButton>
+    </div>
+</header>
+
+        <!-- Main Dynamic Content PlaceHolder -->
+        <div class="main-content">
+            <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+            </asp:ContentPlaceHolder>
+        </div>
+
+        <!-- Sticky Footer -->
+        <footer class="footer">
+            <p>&copy; <%= DateTime.Now.Year %> SHUDDH DESI KHANA. All Rights Reserved.</p>
+        </footer>
+
+    </form>
+</body>
+</html>
